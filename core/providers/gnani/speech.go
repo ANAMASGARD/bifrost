@@ -59,7 +59,7 @@ func (provider *GnaniProvider) Speech(ctx *schemas.BifrostContext, key schemas.K
 	if bErr != nil {
 		return nil, bErr
 	}
-	headers := providerUtils.ExtractProviderResponseHeaders(resp)
+	headers := providerUtils.ExtractPassthroughProviderResponseHeaders(resp)
 	ctx.SetValue(schemas.BifrostContextKeyProviderResponseHeaders, headers)
 	if resp.StatusCode() != http.StatusOK {
 		return nil, speechAPIError(resp)

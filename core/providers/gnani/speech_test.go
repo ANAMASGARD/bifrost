@@ -41,6 +41,7 @@ func TestTimbreFormatsAndVoices(t *testing.T) {
 			result, bErr := providerFor(t, server.URL).Speech(ctx, schemas.Key{Value: *schemas.NewSecretVar("k")}, timbreInput(tc.model, tc.voice))
 			require.Nil(t, bErr)
 			require.Equal(t, src, result.Audio)
+			require.Equal(t, "application/octet-stream", result.ExtraFields.ProviderResponseHeaders["Content-Type"])
 		})
 	}
 	provider := providerFor(t, "https://invalid.example")
