@@ -32,7 +32,7 @@ func readTimbreEvents(reader providerUtils.SSEEventReader, emit func([]byte)) er
 			started = true
 		case "chunk", "complete":
 			if !started {
-				return fmt.Errorf("Timbre %s before start", event)
+				return fmt.Errorf("received Timbre %s before start", event)
 			}
 			var frame struct {
 				Index *int   `json:"chunk_index"`
@@ -62,7 +62,7 @@ func readTimbreEvents(reader providerUtils.SSEEventReader, emit func([]byte)) er
 				Error   string `json:"error"`
 			}
 			_ = sonic.Unmarshal(data, &failure)
-			return fmt.Errorf("Timbre synthesis failed: %s %s", failure.Message, failure.Error)
+			return fmt.Errorf("speech synthesis failed: %s %s", failure.Message, failure.Error)
 		}
 	}
 }

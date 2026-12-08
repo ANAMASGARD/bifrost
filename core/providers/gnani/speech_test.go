@@ -77,7 +77,7 @@ func TestTimbreSSE(t *testing.T) {
 			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 				require.Equal(t, "/api/v1/tts/sse", r.URL.Path)
 				w.Header().Set("Content-Type", "text/event-stream")
-				fmt.Fprint(w, tc.events)
+				_, _ = fmt.Fprint(w, tc.events)
 			}))
 			defer server.Close()
 			ctx, cancel := schemas.NewBifrostContextWithTimeout(t.Context(), 4*time.Second)
